@@ -1,0 +1,18 @@
+.becomeVolunteen {
+    background-color: #e94747;
+    color: #fff;
+    text-align: center;
+    
+
+}
+#buttonStyle{
+    color: rgb(238, 238, 238);
+}
+.mainText{
+    padding-top: 15px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-shadow: 6px 2px #ff0000;
+}
+.becomeVolunteen{
+    margin-top: 25px;
+}
