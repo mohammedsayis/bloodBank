@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios';
 
 function BecomeVolunteer() {
   const navigate = useNavigate();
@@ -12,21 +13,36 @@ function BecomeVolunteer() {
 
   })
   const handleChange = (e)=>{
-      setVolunteer({...volunteer, [e.target.name] : e.target.value})
-      
-      
+      setVolunteer({...volunteer, [e.target.name] : e.target.value}) 
   }
-  const handleSubmit = (e)=>{
+  const handleSubmit = async(e)=>{
     e.preventDefault();
-    console.log(volunteer);
-    alert("Form Submitted Successfully!")
+    
+    console.log(e);
+    
+    try{
+      const res = await axios.post("http://localhost:5000/api/addVolunteer",volunteer)
+        alert(res.data.message)
+        setVolunteer({
+          name:'',
+          age:'',
+          email : '',
+          phone :'',
+          gender :''
+        });
         navigate('/')
+    }catch(error){
+      alert(error.response?.data?.message || "Something went wrong")
+      console.log(error.response.data);
+      
+      
+    }
   }
   return(
     <div className='container mt-5'>
          <div className="row justify-content-center">
         <div className="col-md-6 col-lg-5 shadow p-4 rounded">
-          <h3 className="text-center mb-4">User Details Form</h3>
+          <h3 className="text-center mb-4">Volunteer Details Form</h3>
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">

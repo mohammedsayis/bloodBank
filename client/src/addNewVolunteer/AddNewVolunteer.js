@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from "axios";
 
 function AddNewVolunteer() {
     const navigate = useNavigate();
@@ -10,6 +11,7 @@ function AddNewVolunteer() {
         email : '',
         phone : '',
         gender : '',
+        bloodGroup : '',
         district : '',
         lastDonaterdDate : ''
     })
@@ -18,17 +20,22 @@ function AddNewVolunteer() {
         setDonator({...donator, [e.target.name] : e.target.value})
     }
 
-    const handleSubmit = (e)=>{
+    const handleSubmit = async(e)=>{  // for fetch donators data from front end and send to backend 
         e.preventDefault();
-    console.log(donator);
-    alert("Form Submitted Successfully!")
-        navigate('/')
+        try{
+          const res = await axios.post("http://localhost:5000/api/addDonators",donator)
+          alert(res.data.message)
+          navigate('/')
+        }catch(error){
+          alert(error.response?.data?.message || "Something went wrong")
+        }
+    
     }
   return (
     <div className='container mt-5'>
          <div className="row justify-content-center">
         <div className="col-md-6 col-lg-5 shadow p-4 rounded">
-          <h3 className="text-center mb-4">User Details Form</h3>
+          <h3 className="text-center mb-4">Donator Details Form</h3>
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
@@ -60,6 +67,22 @@ function AddNewVolunteer() {
               </select>
             </div>
 
+            <div className="mb-3">
+              <label>Blood Group</label>
+              <select className="form-control" name="bloodGroup" onChange={handleChange}  required>
+                <option value="">Select</option>
+                <option>A+ve</option>
+                <option>A-ve</option>
+                <option>B+ve</option>
+                <option>B-ve</option>
+                <option>AB+ve</option>
+                <option>AB-ve</option>
+                <option>O+ve</option>
+                <option>O-ve</option>
+                
+              </select>
+            </div>
+
 
             <div className="mb-3">
               <label>District</label>
@@ -83,10 +106,7 @@ function AddNewVolunteer() {
               </select>
             </div>
 
-            <div className="mb-3">
-              <label>Last Donated date</label>
-              <input type='date' className="form-control" onChange={handleChange} name="lastDonaterdDate"  required />
-            </div>
+            
 
             <button className="btn btn-primary w-100" >Submit</button>
           </form>

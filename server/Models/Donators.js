@@ -6,8 +6,12 @@ const DonatorsSchema = new mongoose.Schema({
     email : String,
     phone : String,
     gender : String,
+    bloodGroup : String,
     district : String,
-    lastDonatedDate : Date
+    lastDonatedDate : {
+        type : Date,
+        require : true
+    }
 });
 
 module.exports = mongoose.model('Donators',DonatorsSchema)
